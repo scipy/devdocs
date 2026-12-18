@@ -1,0 +1,1186 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Support for Alternative Array Libraries &#8212; SciPy v2.1.0.dev Manual</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Vibur" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyterlite_sphinx.css?v=8ee2c72c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/scipy.css?v=e76d9632" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=ab805cce"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fe3c738c"></script>
+    <script src="../_static/jupyterlite_sphinx.js?v=96e329c5"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-domain="docs.scipy.org" defer="defer" src="https://views.scientific-python.org/js/script.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/array_api';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://scipy.github.io/devdocs/_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'development';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script defer="defer" src="../_static/custom-icons.js?v=6cff5f5c"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Array API Standard Support: cluster.vq" href="array_api_modules_tables/cluster_vq.html" />
+    <link rel="prev" title="scipy.test" href="generated/scipy.test.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.1.0.dev" />
+    <meta name="docbuild:last-update" content="Dec 18, 2026"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">SciPy</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://scipy.org/install/">
+    Installing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorial/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    Array API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../building/index.html">
+    Building
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../dev/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../release.html">
+    Release Notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scipy/scipy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://discuss.scientific-python.org/c/contributor/scipy/" title="Scientific Python Forum" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-SciPy_Forum fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">Scientific Python Forum</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://scipy.org/install/">
+    Installing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorial/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    Array API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../building/index.html">
+    Building
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../dev/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../release.html">
+    Release Notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/scipy/scipy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://discuss.scientific-python.org/c/contributor/scipy/" title="Scientific Python Forum" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-SciPy_Forum fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">Scientific Python Forum</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav">
+    <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/cluster_vq.html">cluster.vq</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/cluster_hierarchy.html">cluster.hierarchy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/constants.html">constants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/differentiate.html">differentiate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/fft.html">fft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/integrate.html">integrate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/interpolate.html">interpolate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/linalg.html">linalg</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/linalg_interpolative.html">linalg.interpolative</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/ndimage.html">ndimage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/optimize.html">optimize</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/optimize_elementwise.html">optimize.elementwise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/signal.html">signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/signal_windows.html">signal.windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/sparse.html">sparse</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/sparse_linalg.html">sparse.linalg</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/sparse_csgraph.html">sparse.csgraph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/spatial.html">spatial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/spatial_distance.html">spatial.distance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/spatial_transform.html">spatial.transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/special.html">special</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/stats.html">stats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/stats_contingency.html">stats.contingency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="array_api_modules_tables/stats_qmc.html">stats.qmc</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Support for Alternative Array Libraries</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+  
+  
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="support-for-alternative-array-libraries">
+<span id="array-api"></span><h1>Support for Alternative Array Libraries<a class="headerlink" href="#support-for-alternative-array-libraries" title="Link to this heading">#</a></h1>
+<p>Historically, <a class="reference external" href="https://numpy.org/">NumPy</a> arrays have been the primary data
+structure used throughout SciPy. Now, many of SciPy’s functions and classes
+support arrays from other Python array libraries such as <a class="reference external" href="https://cupy.dev/">CuPy</a>, <a class="reference external" href="https://pytorch.org/">PyTorch</a> and
+<a class="reference external" href="https://docs.jax.dev/en/latest/">JAX</a>. This support has its foundation in the
+<a class="reference external" href="https://data-apis.org/array-api/latest/index.html">Python array API standard</a>, which specifies a
+NumPy-like collection of primitive array operations along with rules for their
+behavior which Python array libraries can choose to adopt. Functions and classes
+in SciPy that are implemented entirely in terms of these primitives <a class="footnote-reference brackets" href="#id3" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> can
+be used just like first-class members <a class="footnote-reference brackets" href="#id4" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> of any array library that has adopted
+the standard. We will refer to such libraries as array API backends or simply
+backends for short.</p>
+<p>SciPy employs various strategies to add alternative backend support to functions
+and classes which cannot be effectively implemented in terms of the standard’s
+primitives alone. In some cases, this leads to a kind of ‘second-class’ support,
+where a function will accept and return arrays from a given backend, but not be
+able to take advantage of advanced features such as JIT compilation or automatic
+differentiation. Alternative backend support is an area of highly active
+development in SciPy, and we intend to prioritize this development based on user
+need. If there is a part of SciPy which is not currently supported for a given
+backend or which does not have the level of support you require, please raise an
+issue and let us know about your use case.</p>
+<p>This support applies to many functions which have parameters documented as
+accepting an ‘array’ or ‘array_like’. For detailed information on which
+functions are supported, see <a class="reference internal" href="#array-api-coverage"><span class="std std-ref">API Coverage</span></a>.</p>
+<p>If you are interested in contributing to SciPy’s alternative backend
+support, or in learning more about how it works, see <a class="reference internal" href="../dev/api-dev/array_api.html#dev-arrayapi"><span class="std std-ref">Adding support for the array API standard</span></a>.</p>
+<section id="example-usage">
+<h2>Example Usage<a class="headerlink" href="#example-usage" title="Link to this heading">#</a></h2>
+<section id="array-type-in-equals-array-type-out">
+<h3>Array type in equals array type out<a class="headerlink" href="#array-type-in-equals-array-type-out" title="Link to this heading">#</a></h3>
+<p>The main principle is <em>“array type in equals array type out”</em>. If a function
+receives NumPy arrays as inputs, its array outputs will also be NumPy arrays.
+If it receives PyTorch tensors, its array outputs will be PyTorch tensors.
+And so on. There is no need for users to directly configure the choice of
+backend.</p>
+<p>Here’s an example with <a class="reference internal" href="generated/scipy.special.logsumexp.html#scipy.special.logsumexp" title="scipy.special.logsumexp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scipy.special.logsumexp</span></code></a>, which computes the logarithm
+of a sum of exponentials in a numerically stable manner.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">logsumexp</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1000.</span><span class="p">,</span> <span class="mf">1001.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1002.</span><span class="p">,</span> <span class="mf">1003.</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">logsumexp</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">array([1001.31326169, 1003.31326169])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1000.</span><span class="p">,</span> <span class="mf">1001.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1002.</span><span class="p">,</span> <span class="mf">1003.</span><span class="p">]],</span>
+<span class="gp">... </span>                 <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">logsumexp</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">tensor([1001.3133, 1003.3133], dtype=torch.float64)</span>
+</pre></div>
+</div>
+<p>When a function accepts multiple arrays as inputs, they must all come from
+the same backend. SciPy does not implicitly convert arrays from one backend
+to another. For example, <code class="docutils literal notranslate"><span class="pre">logsumexp</span></code> accepts an optional array of weights
+<code class="docutils literal notranslate"><span class="pre">b</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">logsumexp</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">tensor([1000.8280, 1002.8280], dtype=torch.float64)</span>
+</pre></div>
+</div>
+<p>Attempting to use a NumPy array for the weights while keeping <code class="docutils literal notranslate"><span class="pre">x</span></code> as a
+PyTorch tensor results in an error.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">logsumexp</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="w">    </span><span class="o">...</span>
+<span class="gr">TypeError</span>: <span class="n">Multiple namespaces for array inputs: ...</span>
+</pre></div>
+</div>
+<p><a class="reference external" href="https://numpy.org/doc/stable/glossary.html#term-array_like">array_like</a> inputs
+such as lists and tuples of numeric values can only be used together with NumPy
+arrays.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1000.</span><span class="p">,</span> <span class="mf">1001.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1002.</span><span class="p">,</span> <span class="mf">1003.</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">logsumexp</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">array([1000.82798894, 1002.82798894])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1000.</span><span class="p">,</span> <span class="mf">1001.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1002.</span><span class="p">,</span> <span class="mf">1003.</span><span class="p">]],</span>
+<span class="gp">... </span>                 <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">logsumexp</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="w">    </span><span class="o">...</span>
+<span class="gr">TypeError</span>: <span class="n">Multiple namespaces for array inputs: ...</span>
+</pre></div>
+</div>
+<p>When using an alternative backend, such inputs must first be explicitly
+converted to arrays of that backend.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">logsumexp</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">tensor([1000.8280, 1002.8280], dtype=torch.float64)</span>
+</pre></div>
+</div>
+<p>The intention, however, is for Python scalars to be usable with arrays
+from any backend. The rules governing type promotion when mixing
+arrays and Python scalars are specified by the Python array API
+standard’s
+<a class="reference external" href="https://data-apis.org/array-api/latest/API_specification/type_promotion.html#mixing-arrays-with-python-scalars">Type Promotion Rules</a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">logsumexp</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mf">2.</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">tensor([1002.0064, 1004.0064], dtype=torch.float64)</span>
+</pre></div>
+</div>
+<p>Functions and other callables with alternative backend support are more strict
+with their inputs than was historically the case in SciPy. Passing <code class="docutils literal notranslate"><span class="pre">np.matrix</span></code> instances,
+NumPy object and string arrays, and (outside of <a class="reference internal" href="stats.html#module-scipy.stats" title="scipy.stats"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scipy.stats</span></code></a> where support is deprecated)
+NumPy masked arrays will now raise an error. For situations where masked arrays
+are needed, we recommend using
+<a class="reference external" href="https://scipy.github.io/devdocs/tutorial/stats/missing_data.html#the-modern-option-marray">MArray</a>.</p>
+</section>
+<section id="jit-compilation-and-automatic-differentiation">
+<h3>JIT compilation and automatic differentiation<a class="headerlink" href="#jit-compilation-and-automatic-differentiation" title="Link to this heading">#</a></h3>
+<p>The following example is illustrative of what’s possible for parts of SciPy with
+first-class alternative backend support through the Python array API
+standard. The automatic differentiation shown off here is not yet tested or
+systematically documented in SciPy for any backends. A similar example could also be
+set up with PyTorch’s autograd features.</p>
+<p>Consider a robotic arm consisting of two links of unit length, connected
+by joints which rotate about the z-axis. Given the joint angles, we can
+compute the position of the end of the arm using <a class="reference internal" href="generated/scipy.spatial.transform.RigidTransform.html#scipy.spatial.transform.RigidTransform" title="scipy.spatial.transform.RigidTransform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scipy.spatial.transform.RigidTransform</span></code></a> and
+<a class="reference internal" href="generated/scipy.spatial.transform.Rotation.html#scipy.spatial.transform.Rotation" title="scipy.spatial.transform.Rotation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scipy.spatial.transform.Rotation</span></code></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">RigidTransform</span><span class="p">,</span> <span class="n">Rotation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">arm_link</span> <span class="o">=</span> <span class="n">RigidTransform</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]))</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">endpoint</span><span class="p">(</span><span class="n">angles</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">shoulder</span> <span class="o">=</span> <span class="n">RigidTransform</span><span class="o">.</span><span class="n">from_rotation</span><span class="p">(</span><span class="n">Rotation</span><span class="o">.</span><span class="n">from_euler</span><span class="p">(</span><span class="s1">'z'</span><span class="p">,</span> <span class="n">angles</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+<span class="gp">... </span>    <span class="n">elbow</span> <span class="o">=</span> <span class="n">RigidTransform</span><span class="o">.</span><span class="n">from_rotation</span><span class="p">(</span><span class="n">Rotation</span><span class="o">.</span><span class="n">from_euler</span><span class="p">(</span><span class="s1">'z'</span><span class="p">,</span> <span class="n">angles</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="p">(</span><span class="n">shoulder</span> <span class="o">*</span> <span class="n">arm_link</span> <span class="o">*</span> <span class="n">elbow</span> <span class="o">*</span> <span class="n">arm_link</span><span class="p">)</span><span class="o">.</span><span class="n">translation</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">angles</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">endpoint</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span>
+<span class="go">Array([1.3424243, 1.1307083, 0. ], dtype=float32)</span>
+</pre></div>
+</div>
+<p>Now suppose we wish to solve the inverse problem: find the joint angles
+which place the end of the arm at a specified target position. We can
+formulate this as an optimization problem and use JAX to construct a
+JIT-compiled function which evaluates both the objective function and
+its gradient.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">target</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">loss</span><span class="p">(</span><span class="n">angles</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">endpoint</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span> <span class="o">-</span> <span class="n">target</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">loss_and_grad</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">value_and_grad</span><span class="p">(</span><span class="n">loss</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>We can then use gradient descent to solve the inverse kinematics problem.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">value</span><span class="p">,</span> <span class="n">gradient</span> <span class="o">=</span> <span class="n">loss_and_grad</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">angles</span> <span class="o">=</span> <span class="n">angles</span> <span class="o">-</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">gradient</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">rad2deg</span><span class="p">(</span><span class="n">angles</span><span class="p">))</span>
+<span class="go">[1.2026555e-05 8.9999985e+01]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">endpoint</span><span class="p">(</span><span class="n">angles</span><span class="p">))</span>
+<span class="go">[1.0000002 1.0000004 0.]</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="api-coverage">
+<span id="array-api-coverage"></span><h2>API Coverage<a class="headerlink" href="#api-coverage" title="Link to this heading">#</a></h2>
+<p>The tables below show the current state of alternative backend support across
+SciPy’s modules. Public functions, function-like callables, and classes are
+included in the tables. Parts of the public API which are deemed out-of-scope
+are excluded from consideration when calculating coverage percentages. If a
+module or submodule contains no in-scope functions, it is excluded from the
+tables. For example, <a class="reference internal" href="datasets.html#module-scipy.datasets" title="scipy.datasets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scipy.datasets</span></code></a> is excluded because its contents are
+considered out-of-scope. Docstrings for individual public functions and classes
+also have tables documenting alternative backend support.</p>
+<div class="toctree-wrapper compound">
+</div>
+<section id="support-on-cpu">
+<h3>Support on CPU<a class="headerlink" href="#support-on-cpu" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>module</p></th>
+<th class="head"><p>torch</p></th>
+<th class="head"><p>jax</p></th>
+<th class="head"><p>dask</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/cluster_vq.html#array-api-support-cluster-vq-cpu"><span class="std std-ref">cluster.vq</span></a> (4)</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/cluster_hierarchy.html#array-api-support-cluster-hierarchy-cpu"><span class="std std-ref">cluster.hierarchy</span></a> (29)</p></td>
+<td><p>100%</p></td>
+<td><p>97%</p></td>
+<td><p>97%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/constants.html#array-api-support-constants-cpu"><span class="std std-ref">constants</span></a> (3)</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/differentiate.html#array-api-support-differentiate-cpu"><span class="std std-ref">differentiate</span></a> (3)</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/fft.html#array-api-support-fft-cpu"><span class="std std-ref">fft</span></a> (32)</p></td>
+<td><p>100%</p></td>
+<td><p>94%</p></td>
+<td><p>100%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/integrate.html#array-api-support-integrate-cpu"><span class="std std-ref">integrate</span></a> (24)</p></td>
+<td><p>54%</p></td>
+<td><p>42%</p></td>
+<td><p>38%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/interpolate.html#array-api-support-interpolate-cpu"><span class="std std-ref">interpolate</span></a> (30)</p></td>
+<td><p>80%</p></td>
+<td><p>83%</p></td>
+<td><p>20%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/linalg.html#array-api-support-linalg-cpu"><span class="std std-ref">linalg</span></a> (92)</p></td>
+<td><p>93%</p></td>
+<td><p>93%</p></td>
+<td><p>92%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/linalg_interpolative.html#array-api-support-linalg-interpolative-cpu"><span class="std std-ref">linalg.interpolative</span></a> (9)</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/ndimage.html#array-api-support-ndimage-cpu"><span class="std std-ref">ndimage</span></a> (73)</p></td>
+<td><p>99%</p></td>
+<td><p>99%</p></td>
+<td><p>99%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/optimize.html#array-api-support-optimize-cpu"><span class="std std-ref">optimize</span></a> (39)</p></td>
+<td><p>15%</p></td>
+<td><p>13%</p></td>
+<td><p>13%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/optimize_elementwise.html#array-api-support-optimize-elementwise-cpu"><span class="std std-ref">optimize.elementwise</span></a> (4)</p></td>
+<td><p>100%</p></td>
+<td><p>0%</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/signal.html#array-api-support-signal-cpu"><span class="std std-ref">signal</span></a> (149)</p></td>
+<td><p>81%</p></td>
+<td><p>81%</p></td>
+<td><p>76%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/signal_windows.html#array-api-support-signal-windows-cpu"><span class="std std-ref">signal.windows</span></a> (26)</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+<td><p>96%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/sparse.html#array-api-support-sparse-cpu"><span class="std std-ref">sparse</span></a> (52)</p></td>
+<td><p>0%</p></td>
+<td><p>0%</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/sparse_linalg.html#array-api-support-sparse-linalg-cpu"><span class="std std-ref">sparse.linalg</span></a> (34)</p></td>
+<td><p>6%</p></td>
+<td><p>6%</p></td>
+<td><p>6%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/sparse_csgraph.html#array-api-support-sparse-csgraph-cpu"><span class="std std-ref">sparse.csgraph</span></a> (25)</p></td>
+<td><p>0%</p></td>
+<td><p>0%</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/spatial.html#array-api-support-spatial-cpu"><span class="std std-ref">spatial</span></a> (9)</p></td>
+<td><p>33%</p></td>
+<td><p>33%</p></td>
+<td><p>11%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/spatial_distance.html#array-api-support-spatial-distance-cpu"><span class="std std-ref">spatial.distance</span></a> (27)</p></td>
+<td><p>89%</p></td>
+<td><p>85%</p></td>
+<td><p>85%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/spatial_transform.html#array-api-support-spatial-transform-cpu"><span class="std std-ref">spatial.transform</span></a> (4)</p></td>
+<td><p>75%</p></td>
+<td><p>75%</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/special.html#array-api-support-special-cpu"><span class="std std-ref">special</span></a> (280)</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+<td><p>81%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/stats.html#array-api-support-stats-cpu"><span class="std std-ref">stats</span></a> (139)</p></td>
+<td><p>76%</p></td>
+<td><p>64%</p></td>
+<td><p>37%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/stats_contingency.html#array-api-support-stats-contingency-cpu"><span class="std std-ref">stats.contingency</span></a> (6)</p></td>
+<td><p>33%</p></td>
+<td><p>33%</p></td>
+<td><p>33%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/stats_qmc.html#array-api-support-stats-qmc-cpu"><span class="std std-ref">stats.qmc</span></a> (11)</p></td>
+<td><p>9%</p></td>
+<td><p>9%</p></td>
+<td><p>9%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="support-on-gpu">
+<h3>Support on GPU<a class="headerlink" href="#support-on-gpu" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>module</p></th>
+<th class="head"><p>cupy</p></th>
+<th class="head"><p>torch</p></th>
+<th class="head"><p>jax</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/cluster_vq.html#array-api-support-cluster-vq-gpu"><span class="std std-ref">cluster.vq</span></a> (4)</p></td>
+<td><p>25%</p></td>
+<td><p>25%</p></td>
+<td><p>25%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/cluster_hierarchy.html#array-api-support-cluster-hierarchy-gpu"><span class="std std-ref">cluster.hierarchy</span></a> (29)</p></td>
+<td><p>28%</p></td>
+<td><p>28%</p></td>
+<td><p>28%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/constants.html#array-api-support-constants-gpu"><span class="std std-ref">constants</span></a> (3)</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/differentiate.html#array-api-support-differentiate-gpu"><span class="std std-ref">differentiate</span></a> (3)</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/fft.html#array-api-support-fft-gpu"><span class="std std-ref">fft</span></a> (32)</p></td>
+<td><p>75%</p></td>
+<td><p>75%</p></td>
+<td><p>75%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/integrate.html#array-api-support-integrate-gpu"><span class="std std-ref">integrate</span></a> (24)</p></td>
+<td><p>50%</p></td>
+<td><p>50%</p></td>
+<td><p>38%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/interpolate.html#array-api-support-interpolate-gpu"><span class="std std-ref">interpolate</span></a> (30)</p></td>
+<td><p>53%</p></td>
+<td><p>3%</p></td>
+<td><p>7%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/linalg.html#array-api-support-linalg-gpu"><span class="std std-ref">linalg</span></a> (92)</p></td>
+<td><p>17%</p></td>
+<td><p>17%</p></td>
+<td><p>17%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/linalg_interpolative.html#array-api-support-linalg-interpolative-gpu"><span class="std std-ref">linalg.interpolative</span></a> (9)</p></td>
+<td><p>0%</p></td>
+<td><p>0%</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/ndimage.html#array-api-support-ndimage-gpu"><span class="std std-ref">ndimage</span></a> (73)</p></td>
+<td><p>93%</p></td>
+<td><p>0%</p></td>
+<td><p>1%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/optimize.html#array-api-support-optimize-gpu"><span class="std std-ref">optimize</span></a> (39)</p></td>
+<td><p>15%</p></td>
+<td><p>15%</p></td>
+<td><p>13%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/optimize_elementwise.html#array-api-support-optimize-elementwise-gpu"><span class="std std-ref">optimize.elementwise</span></a> (4)</p></td>
+<td><p>100%</p></td>
+<td><p>100%</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/signal.html#array-api-support-signal-gpu"><span class="std std-ref">signal</span></a> (149)</p></td>
+<td><p>78%</p></td>
+<td><p>40%</p></td>
+<td><p>30%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/signal_windows.html#array-api-support-signal-windows-gpu"><span class="std std-ref">signal.windows</span></a> (26)</p></td>
+<td><p>96%</p></td>
+<td><p>96%</p></td>
+<td><p>96%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/sparse.html#array-api-support-sparse-gpu"><span class="std std-ref">sparse</span></a> (52)</p></td>
+<td><p>0%</p></td>
+<td><p>0%</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/sparse_linalg.html#array-api-support-sparse-linalg-gpu"><span class="std std-ref">sparse.linalg</span></a> (34)</p></td>
+<td><p>6%</p></td>
+<td><p>6%</p></td>
+<td><p>6%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/sparse_csgraph.html#array-api-support-sparse-csgraph-gpu"><span class="std std-ref">sparse.csgraph</span></a> (25)</p></td>
+<td><p>0%</p></td>
+<td><p>0%</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/spatial.html#array-api-support-spatial-gpu"><span class="std std-ref">spatial</span></a> (9)</p></td>
+<td><p>33%</p></td>
+<td><p>33%</p></td>
+<td><p>33%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/spatial_distance.html#array-api-support-spatial-distance-gpu"><span class="std std-ref">spatial.distance</span></a> (27)</p></td>
+<td><p>89%</p></td>
+<td><p>89%</p></td>
+<td><p>85%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/spatial_transform.html#array-api-support-spatial-transform-gpu"><span class="std std-ref">spatial.transform</span></a> (4)</p></td>
+<td><p>75%</p></td>
+<td><p>75%</p></td>
+<td><p>75%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/special.html#array-api-support-special-gpu"><span class="std std-ref">special</span></a> (280)</p></td>
+<td><p>40%</p></td>
+<td><p>19%</p></td>
+<td><p>18%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/stats.html#array-api-support-stats-gpu"><span class="std std-ref">stats</span></a> (139)</p></td>
+<td><p>64%</p></td>
+<td><p>50%</p></td>
+<td><p>53%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/stats_contingency.html#array-api-support-stats-contingency-gpu"><span class="std std-ref">stats.contingency</span></a> (6)</p></td>
+<td><p>33%</p></td>
+<td><p>33%</p></td>
+<td><p>33%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/stats_qmc.html#array-api-support-stats-qmc-gpu"><span class="std std-ref">stats.qmc</span></a> (11)</p></td>
+<td><p>9%</p></td>
+<td><p>9%</p></td>
+<td><p>9%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="support-with-jit">
+<h3>Support with JIT<a class="headerlink" href="#support-with-jit" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>module</p></th>
+<th class="head"><p>jax</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/cluster_vq.html#array-api-support-cluster-vq-jit"><span class="std std-ref">cluster.vq</span></a> (4)</p></td>
+<td><p>25%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/cluster_hierarchy.html#array-api-support-cluster-hierarchy-jit"><span class="std std-ref">cluster.hierarchy</span></a> (29)</p></td>
+<td><p>79%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/constants.html#array-api-support-constants-jit"><span class="std std-ref">constants</span></a> (3)</p></td>
+<td><p>100%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/differentiate.html#array-api-support-differentiate-jit"><span class="std std-ref">differentiate</span></a> (3)</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/fft.html#array-api-support-fft-jit"><span class="std std-ref">fft</span></a> (32)</p></td>
+<td><p>94%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/integrate.html#array-api-support-integrate-jit"><span class="std std-ref">integrate</span></a> (24)</p></td>
+<td><p>21%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/interpolate.html#array-api-support-interpolate-jit"><span class="std std-ref">interpolate</span></a> (30)</p></td>
+<td><p>3%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/linalg.html#array-api-support-linalg-jit"><span class="std std-ref">linalg</span></a> (92)</p></td>
+<td><p>16%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/linalg_interpolative.html#array-api-support-linalg-interpolative-jit"><span class="std std-ref">linalg.interpolative</span></a> (9)</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/ndimage.html#array-api-support-ndimage-jit"><span class="std std-ref">ndimage</span></a> (73)</p></td>
+<td><p>1%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/optimize.html#array-api-support-optimize-jit"><span class="std std-ref">optimize</span></a> (39)</p></td>
+<td><p>10%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/optimize_elementwise.html#array-api-support-optimize-elementwise-jit"><span class="std std-ref">optimize.elementwise</span></a> (4)</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/signal.html#array-api-support-signal-jit"><span class="std std-ref">signal</span></a> (149)</p></td>
+<td><p>27%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/signal_windows.html#array-api-support-signal-windows-jit"><span class="std std-ref">signal.windows</span></a> (26)</p></td>
+<td><p>96%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/sparse.html#array-api-support-sparse-jit"><span class="std std-ref">sparse</span></a> (52)</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/sparse_linalg.html#array-api-support-sparse-linalg-jit"><span class="std std-ref">sparse.linalg</span></a> (34)</p></td>
+<td><p>6%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/sparse_csgraph.html#array-api-support-sparse-csgraph-jit"><span class="std std-ref">sparse.csgraph</span></a> (25)</p></td>
+<td><p>0%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/spatial.html#array-api-support-spatial-jit"><span class="std std-ref">spatial</span></a> (9)</p></td>
+<td><p>11%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/spatial_distance.html#array-api-support-spatial-distance-jit"><span class="std std-ref">spatial.distance</span></a> (27)</p></td>
+<td><p>85%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/spatial_transform.html#array-api-support-spatial-transform-jit"><span class="std std-ref">spatial.transform</span></a> (4)</p></td>
+<td><p>75%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/special.html#array-api-support-special-jit"><span class="std std-ref">special</span></a> (280)</p></td>
+<td><p>94%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/stats.html#array-api-support-stats-jit"><span class="std std-ref">stats</span></a> (139)</p></td>
+<td><p>55%</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="array_api_modules_tables/stats_contingency.html#array-api-support-stats-contingency-jit"><span class="std std-ref">stats.contingency</span></a> (6)</p></td>
+<td><p>33%</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="array_api_modules_tables/stats_qmc.html#array-api-support-stats-qmc-jit"><span class="std std-ref">stats.qmc</span></a> (11)</p></td>
+<td><p>0%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id3" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Strictly speaking, it is not enough to implement the function in terms
+of these primitives, but also to follow certain idioms that have grown
+up around the standard. For more information see <a class="reference internal" href="../dev/api-dev/array_api.html#dev-arrayapi"><span class="std std-ref">Adding support for the array API standard</span></a>.</p>
+</aside>
+<aside class="footnote brackets" id="id4" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>By first-class members of an array library, we mean that library-specific
+features such as JIT compilation, automatic differentiation, and/or
+GPU acceleration will work out-of-the-box. Note that at the moment
+only GPU acceleration and JIT compilation are tested and documented in
+SciPy, and the latter only with JAX.</p>
+</aside>
+</aside>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="generated/scipy.test.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">scipy.test</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="array_api_modules_tables/cluster_vq.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Array API Standard Support: <code class="docutils literal notranslate"><span class="pre">cluster.vq</span></code></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-usage">Example Usage</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#array-type-in-equals-array-type-out">Array type in equals array type out</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jit-compilation-and-automatic-differentiation">JIT compilation and automatic differentiation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-coverage">API Coverage</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#support-on-cpu">Support on CPU</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#support-on-gpu">Support on GPU</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#support-with-jit">Support with JIT</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2008, The SciPy community.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
